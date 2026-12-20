@@ -112,9 +112,14 @@ def client(db_session):
 
 
 # ---------------------------------------------------------------------
-# Chặn mọi lời gọi AI thật + bỏ thời gian chờ retry
+# Chặn mọi lời gọi AI thật + bỏ thời gian chờ retry + reset cache mỗi test
 # ---------------------------------------------------------------------
 @pytest.fixture(autouse=True)
 def no_real_ai(monkeypatch):
+    from app.services.cache_service import api_cache
+
+    api_cache.clear()
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(LLMClientWrapper.generate_text_with_retry.retry, "wait", wait_none())
+    yield
+    api_cache.clear()

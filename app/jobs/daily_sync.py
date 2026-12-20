@@ -135,6 +135,9 @@ def run_daily_sync():
             if chunk_idx < len(symbol_chunks):
                 time.sleep(8)
 
+        from app.services.cache_service import api_cache
+        api_cache.invalidate()
+
         print(f"\n--------------------------------------------------")
         print(f"[{datetime.now().strftime('%H:%M:%S')}] 🎉 HOÀN THÀNH! Đã lưu tổng cộng {total_records_processed} bản ghi lịch sử giá vào DB.")
         print(f"==================================================\n")

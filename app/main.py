@@ -17,6 +17,7 @@ from app.api.v1.endpoints.stocks import router as stocks
 from app.api.v1.endpoints.analytics import router as analytics_router
 from app.api.v1.endpoints.portfolio import router as portfolio_router
 from app.api.v1.endpoints.portfolio_api import router as portfolio_api_router
+from app.api.v1.endpoints.cache import router as cache_router
 
 
 @asynccontextmanager
@@ -77,6 +78,7 @@ app.include_router(stocks, prefix="/api/v1")
 app.include_router(analytics_router, prefix="/api/v1")
 app.include_router(portfolio_router, prefix="/api/v1")
 app.include_router(portfolio_api_router, prefix="/api/v1")
+app.include_router(cache_router, prefix="/api/v1")
 
 
 

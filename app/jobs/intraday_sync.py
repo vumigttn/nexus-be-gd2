@@ -110,6 +110,9 @@ def run_intraday_sync():
             if chunk_idx < len(symbol_chunks):
                 time.sleep(8)
 
+        from app.services.cache_service import api_cache
+        api_cache.invalidate("stocks:")
+
         print(f"\n--------------------------------------------------")
         print(f"[{datetime.now().strftime('%H:%M:%S')}] 🎉 Cập nhật hoàn tất cho {updated_count}/{len(all_symbols)} cổ phiếu.")
         print(f"==================================================\n")

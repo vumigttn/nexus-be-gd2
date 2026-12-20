@@ -121,8 +121,6 @@ class TestAllocation:
         scores = {f"S{i:02d}": float(i + 1) for i in range(30)}
         assert_allocation_valid(PortfolioEngineService.allocate_portfolio(scores, 50000), 50000, 30)
 
-    @pytest.mark.xfail(reason="BUG: danh mục rỗng trả về key 'weights'/'allocations' thay vì "
-                              "'weights_percent'/'amount_allocated' như các trường hợp khác", strict=False)
     def test_empty_portfolio_has_consistent_keys(self):
         result = PortfolioEngineService.allocate_portfolio({}, 10000)
         assert result["weights_percent"] == {}

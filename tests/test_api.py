@@ -110,7 +110,6 @@ class TestAllocateEndpoint:
         assert sorted(weights) == ["AAPL", "MSFT", "NVDA"]
         assert sum(weights.values()) == pytest.approx(100, abs=0.05)
 
-    @pytest.mark.xfail(reason="Yêu cầu GĐ2: chưa chuẩn hóa input (mã chữ thường / có khoảng trắng)", strict=False)
     def test_symbols_are_normalized(self, client, seeded_db):
         r = client.post(f"{API}/portfolio/allocate",
                         json={"symbols": ["aapl", " msft ", "Nvda"], "total_investment": 9000})
@@ -140,8 +139,6 @@ class TestOptimizeEndpoints:
         assert r.status_code == 200
         assert sum(r.json()["allocation"]["weights_percent"].values()) == pytest.approx(100, abs=0.05)
 
-    @pytest.mark.xfail(reason="BUG: /portfolio/portfolio/optimize không kiểm tra dữ liệu rỗng "
-                              "-> trả 200 với danh mục trống thay vì 404", strict=False)
     def test_optimize_without_ai_unknown_symbol(self, client, seeded_db):
         r = client.post(f"{API}/portfolio/portfolio/optimize", json={"symbols": ["XXXX"], "total_investment": 5000})
         assert r.status_code == 404
@@ -203,7 +200,6 @@ class TestDataPipelineEndpoints:
         assert set(cov) == set(seeded_db)
         assert cov["AAPL"]["MSFT"] == pytest.approx(cov["MSFT"]["AAPL"])
 
-    @pytest.mark.xfail(reason="BUG: mã có giá đi ngang (std=0) sinh NaN trong correlation -> lỗi JSON 500", strict=False)
     def test_portfolio_inputs_with_flat_price_stock(self, client, seeded_db, add_stock):
         add_stock("FLAT", [100.0] * 260)
         r = client.get(f"{API}/data-pipeline/portfolio-inputs", params={"symbols": ["AAPL", "FLAT"]})
