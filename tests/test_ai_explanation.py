@@ -146,8 +146,6 @@ class TestAIExplanationService:
         text = AIExplanationService._generate_deterministic_fallback(portfolio, analytics)
         assert "$10,000.00" in text
 
-    @pytest.mark.xfail(reason="BUG: bài viết fallback chỉ có tiêu đề, chưa liệt kê từng mã / tỷ trọng "
-                              "(biến details_str được tạo nhưng không dùng)", strict=False)
     def test_fallback_lists_every_stock_with_real_numbers(self, portfolio, analytics):
         text = AIExplanationService._generate_deterministic_fallback(portfolio, analytics)
         for sym, pct in portfolio["allocation"]["weights_percent"].items():

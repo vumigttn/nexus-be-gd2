@@ -358,4 +358,5 @@ class AIExplanationService:
 
         details_str = "\n".join(details_list)
 
-        return f"""### 📊 Tóm tắt Phân bổ Danh mục Đầu tư (Tổng vốn: ${total_inv:,.2f})"""
+        header = f"### 📊 Tóm tắt Phân bổ Danh mục Đầu tư (Tổng vốn: ${total_inv:,.2f})"
+        return f"{header}\n\n{details_str}"

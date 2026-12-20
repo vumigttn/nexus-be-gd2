@@ -132,13 +132,13 @@ def test_llm_wrapper_inactive_without_key(monkeypatch):
 
 
 def test_generate_explanation_valid_ai_passes_guardrail(monkeypatch):
-    monkeypatch.setattr(mod.LLMClientWrapper, "generate_text_with_retry", lambda self, p, s: _valid_text())
+    monkeypatch.setattr(mod.LLMClientWrapper, "generate_text_with_retry", lambda self, prompt, system_instruction: _valid_text())
     res = mod.AIExplanationService.generate_explanation(_portfolio(), {})
     assert res["is_ai_generated"] is True and res["guardrail_passed"] is True and res["validation_errors"] == []
 
 
 def test_generate_explanation_guardrail_fail_triggers_fallback(monkeypatch):
-    monkeypatch.setattr(mod.LLMClientWrapper, "generate_text_with_retry", lambda self, p, s: "NVDA quá ngắn")
+    monkeypatch.setattr(mod.LLMClientWrapper, "generate_text_with_retry", lambda self, prompt, system_instruction: "NVDA quá ngắn")
     res = mod.AIExplanationService.generate_explanation(_portfolio(), {})
     assert res["is_ai_generated"] is False and res["guardrail_passed"] is False
     assert "AAPL" in res["explanation_markdown"]
@@ -148,7 +148,7 @@ def test_generate_explanation_fallback_valid_portfolio(monkeypatch):
     monkeypatch.setattr(
         mod.LLMClientWrapper,
         "generate_text_with_retry",
-        lambda self, p, s: (_ for _ in ()).throw(RuntimeError("down")),
+        lambda self, prompt, system_instruction: (_ for _ in ()).throw(RuntimeError("down")),
     )
     res = mod.AIExplanationService.generate_explanation(_portfolio(), {})
     assert res["is_ai_generated"] is False and "$3,500.00" in res["explanation_markdown"]
@@ -166,3 +166,4 @@ def test_large_scale_1000_symbols_and_guardrail():
     assert "S0999" in prompt
     ok, _ = mod.GuardrailValidator.validate("Tổng vốn $5,000,000 " + "x" * 120, portfolio)
     assert ok
+
